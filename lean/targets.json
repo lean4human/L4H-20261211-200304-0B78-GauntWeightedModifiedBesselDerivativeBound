@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200304-0B78-GauntWeightedModifiedBesselDerivativeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Gaunt asks whether, with the shift specified above, the following strict inequality holds for every $x>0$\n\n$$\n\\frac{d}{dx}\\left[x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\\right]>-x^{-\\nu}K_{\\nu+n}(x).\n$$\n\nThe question includes the endpoint $\\nu=1-n+\\sqrt{2(1-n)}$, where the order on the left is zero and the derivative is taken in its displayed form.",
+          "title": "Gaunt’s derivative bound for the weighted modified Bessel function of the second kind",
+          "value": "The strict bound compares the derivative of a weighted modified Bessel function of the second kind with the derivative of the weighted upper tail. Gaunt uses this comparison as a sufficient condition for the strict tail bound."
+        },
+        "zh": {
+          "statement": "冈特问，在上述移量下，对每个 $x>0$ 是否都有严格不等式\n\n$$\n\\frac{d}{dx}\\left[x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\\right]>-x^{-\\nu}K_{\\nu+n}(x).\n$$\n\n题目包含端点 $\\nu=1-n+\\sqrt{2(1-n)}$。此时左侧的贝塞尔函数阶数为零，按上式直接取导数。",
+          "title": "冈特关于第二类修正贝塞尔函数的加权导数下界",
+          "value": "该严格不等式比较第二类修正贝塞尔函数加权值的导数与加权尾积分的导数。冈特将这一比较用作严格尾积分下界的充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robert E. Gaunt"
+        ],
+        "locator": "Section Two, manuscript page Seven, Remark Two dot Five, the strict inequality in Equation Two dot Eighteen.",
+        "path": "README.md",
+        "prior_credit": "Robert E. Gaunt posed the derivative question. The Trureturing team established the derivative formula and the strict sign of its difference from the stated bound within the proof of Gaunt’s tail conjecture.",
+        "revision": "13ab71e135889e27511765c0948b3cd8dad9a896",
+        "sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645"
+      },
+      "state": "preparing",
+      "target_digest": "771b712cecd68258ac2c8407b7bfcbcb649754675941cce55b4b551e1a48afbf"
+    }
+  }
 }
