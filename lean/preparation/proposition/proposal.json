@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $K_r$ is the modified Bessel function of the second kind, given on positive arguments by\n\n$$\nK_r(x)=\\int_0^\\infty \\exp\\!\\bigl(-x\\cosh t\\bigr)\\cosh(rt)\\,dt,\\qquad r\\in\\mathbb R,\\ x>0.\n$$",
+      "id": "bessel-integral",
+      "lean_fragment": "let K := fun order x : ℝ =>\n    MeasureTheory.integral (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ)))\n      (fun t : ℝ => Real.exp (-x * Real.cosh t) * Real.cosh (order * t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,\\nu\\in\\mathbb R$ satisfy\n\n$$\nn<1 \\quad\\text{and}\\quad \\nu\\ge 1-n+\\sqrt{2(1-n)}\n$$",
+      "id": "parameter-range",
+      "lean_fragment": "∀ n ν : ℝ, n < 1 → 1 - n + Real.sqrt (2 * (1 - n)) ≤ ν →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the shift by\n\n$$\n\\alpha_{\\nu,n}=\\nu+n-\\sqrt{(\\nu+n)^2-2\\nu-1}.\n$$",
+      "id": "specified-shift",
+      "lean_fragment": "let α := ν + n - Real.sqrt ((ν + n) ^ 2 - 2 * ν - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gaunt asks whether, with the shift specified above, the following strict inequality holds for every $x>0$\n\n$$\n\\frac{d}{dx}\\left[x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\\right]>-x^{-\\nu}K_{\\nu+n}(x).\n$$",
+      "id": "strict-derivative-bound",
+      "lean_fragment": "∀ x : ℝ, 0 < x →\n      let α := ν + n - Real.sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n      -(x ^ (-ν) * K (ν + n) x) <\n        deriv (fun t : ℝ => t ^ (-ν) * K (ν + n - α) t) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question includes the endpoint $\\nu=1-n+\\sqrt{2(1-n)}$, where the order on the left is zero and the derivative is taken in its displayed form.",
+      "id": "zero-order-endpoint",
+      "lean_fragment": "∀ n ν : ℝ, n < 1 → 1 - n + Real.sqrt (2 * (1 - n)) ≤ ν →\n    ∀ x : ℝ, 0 < x →\n      let α := ν + n - Real.sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n      -(x ^ (-ν) * K (ν + n) x) <\n        deriv (fun t : ℝ => t ^ (-ν) * K (ν + n - α) t) x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13ab71e135889e27511765c0948b3cd8dad9a896",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the strict derivative lower bound on positive arguments for the full real parameter range. It uses the integral representation of the second kind modified Bessel function and includes the threshold at which the shifted order is zero.",
+      "credit": "Robert E. Gaunt posed the question in Remark Two dot Five. Trureturing established the weighted derivative formula and the strictly positive integral for its difference from the lower bound in the proof of Gaunt’s tail conjecture.",
+      "motivation": "Robert E. Gaunt proposed a pointwise derivative comparison that would give the strict lower bound in his weighted Bessel tail conjecture. He reported numerical evidence and asked for a rigorous proof at his specified order shift.",
+      "statement": "Gaunt asks whether, with the shift specified above, the following strict inequality holds for every $x>0$\n\n$$\n\\frac{d}{dx}\\left[x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\\right]>-x^{-\\nu}K_{\\nu+n}(x).\n$$\n\nThe question includes the endpoint $\\nu=1-n+\\sqrt{2(1-n)}$, where the order on the left is zero and the derivative is taken in its displayed form.",
+      "title": "Gaunt’s derivative bound for the weighted modified Bessel function of the second kind"
+    },
+    "zh": {
+      "contribution": "形式化目标用第二类修正贝塞尔函数的双曲积分表示，保留全部实参数范围和每个正自变量上的严格导数下界，包括移量后阶数为零的端点。",
+      "credit": "罗伯特·冈特在备注二点五提出原问题。Trureturing 团队在证明冈特尾积分猜想时，给出了加权函数的求导公式，并证明该导数与所给下界之差可由严格正的积分表示。",
+      "motivation": "罗伯特·冈特提出逐点比较加权函数导数的办法，用于推出加权贝塞尔尾积分猜想的严格下界。他报告了数值证据，并提出为指定移量下的严格不等式给出严格证明。",
+      "statement": "冈特问，在上述移量下，对每个 $x>0$ 是否都有严格不等式\n\n$$\n\\frac{d}{dx}\\left[x^{-\\nu}K_{\\nu+n-\\alpha_{\\nu,n}}(x)\\right]>-x^{-\\nu}K_{\\nu+n}(x).\n$$\n\n题目包含端点 $\\nu=1-n+\\sqrt{2(1-n)}$。此时左侧的贝塞尔函数阶数为零，按上式直接取导数。",
+      "title": "冈特关于第二类修正贝塞尔函数的加权导数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200304-0B78-GauntWeightedModifiedBesselDerivativeBound",
+  "review_scope": {
+    "boundary_cases": "At equality in the lower threshold the discriminant and shifted order are zero. The displayed weighted derivative is defined there. The adjacent-order quotient shown during Gaunt’s calculation requires a nonzero order. The hypothesis excludes the first parameter equal to one and the derivative at zero.",
+    "correspondence": {
+      "conclusion": "The ordinary derivative of the shifted weighted function strictly exceeds the negative of the unshifted weighted function at the same argument. The comparison is written with the smaller term first in Lean.",
+      "correspondence": "The local integral uses Lebesgue measure on the open positive half-line. A negative real power gives the reciprocal weight at positive arguments, and the order is fixed while the argument varies in the derivative.",
+      "definitions": "Appendix B gives the hyperbolic integral for the modified Bessel function of the second kind. Conjecture Two dot Four defines the shift by subtracting the square root of the discriminant from the unshifted order.",
+      "hypotheses": "The two parameters are real. The first is strictly below one, the second is at or above Gaunt’s threshold, and the derivative is evaluated at every positive real argument.",
+      "reviewer": "site-review-BE802SRTLE7UV0qGVjUrc_UPlf4byB4W-Ie6mbza-qg",
+      "scope": "This target covers the questioned strict comparison in Remark Two dot Five at the specified shift. The tail bound, optimality assertion and equality for the first parameter equal to one belong to Conjecture Two dot Four.",
+      "source_statement": "Gaunt marks the strict comparison in Equation Two dot Eighteen with a question mark and asks for a rigorous proof at the shift from Conjecture Two dot Four."
+    },
+    "dependencies": "The target uses the Appendix B integral, real square root and powers, and the ordinary real derivative from Mathlib. Trureturing supplies separate proof evidence for differentiability and strict positivity in both shifted-order cases.",
+    "domains": "The order and both parameters range over the reals. Integration is over the positive half-line and the evaluation point is strictly positive, so the derivative can be taken on a neighborhood of positive arguments.",
+    "nonvacuity": "Taking the first parameter to be zero and the second to be one plus the square root of two attains the threshold. Taking the second parameter to be three gives a positive shifted order. Both permit the evaluation point one.",
+    "preparer": "site-publication-13ab71e135889e27511765c0948b3cd8dad9a896",
+    "reviewer": "site-review-BE802SRTLE7UV0qGVjUrc_UPlf4byB4W-Ie6mbza-qg",
+    "source_sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645",
+    "target_digest": "771b712cecd68258ac2c8407b7bfcbcb649754675941cce55b4b551e1a48afbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert E. Gaunt"
+    ],
+    "locator": "Section Two, manuscript page Seven, Remark Two dot Five, the strict inequality in Equation Two dot Eighteen.",
+    "path": "README.md",
+    "prior_credit": "Robert E. Gaunt posed the derivative question. The Trureturing team established the derivative formula and the strict sign of its difference from the stated bound within the proof of Gaunt’s tail conjecture.",
+    "revision": "13ab71e135889e27511765c0948b3cd8dad9a896",
+    "sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645"
+  },
+  "source_digest": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645",
+  "sources": {
+    "README.md": {
+      "sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let K := fun order x : ℝ =>\n    MeasureTheory.integral (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ)))\n      (fun t : ℝ => Real.exp (-x * Real.cosh t) * Real.cosh (order * t))\n  ∀ n ν : ℝ, n < 1 → 1 - n + Real.sqrt (2 * (1 - n)) ≤ ν →\n    ∀ x : ℝ, 0 < x →\n      let α := ν + n - Real.sqrt ((ν + n) ^ 2 - 2 * ν - 1)\n      -(x ^ (-ν) * K (ν + n) x) <\n        deriv (fun t : ℝ => t ^ (-ν) * K (ν + n - α) t) x\n",
+    "state": "preparing",
+    "target_digest": "771b712cecd68258ac2c8407b7bfcbcb649754675941cce55b4b551e1a48afbf"
+  },
+  "target_id": "proposition"
+}

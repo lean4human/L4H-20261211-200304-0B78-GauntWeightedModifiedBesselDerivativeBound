@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero is allowed. Its order-dependent hyperbolic cosine is one, and the kernel stays integrable at every positive argument.",
+      "clause": "bessel-integral",
+      "conclusion": "Restriction of real volume to the open positive half-line gives the stated integral from zero to infinity, since a single endpoint has measure zero.",
+      "definitions": "The integrand is the exponential of minus the argument times hyperbolic cosine of the integration variable, multiplied by the hyperbolic cosine of the order times that variable.",
+      "dependencies": "Mathlib supplies Lebesgue integration, restriction of volume and the real exponential and hyperbolic cosine.",
+      "hypotheses": "The question uses this integral at strictly positive arguments, where it converges for every real order.",
+      "nonvacuity": "Order zero and argument one provide an instance. Arbitrary real orders are also admissible at this argument.",
+      "quantifiers": "Appendix B allows every real order and every positive real argument. The local function binds both as real variables.",
+      "scope_and_credit": "Gaunt gives this representation following Equation B dot Forty Six in Appendix B on manuscript page Fifteen. It is the function used in the derivative question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison admits the threshold exactly. The strict comparison excludes the separate equality at the first parameter equal to one.",
+      "clause": "parameter-range",
+      "conclusion": "Every pair satisfying these hypotheses is in scope, with the derivative bound required at each positive real argument.",
+      "definitions": "The threshold is one minus the first parameter plus the square root of twice one minus that parameter.",
+      "dependencies": "The threshold uses the nonnegative real square root, whose input is strictly positive by the first hypothesis.",
+      "hypotheses": "The first comparison is strict and the lower threshold for the second parameter is weak. The Lean hypotheses use those same two comparisons.",
+      "nonvacuity": "For the first parameter zero, one plus the square root of two reaches the threshold and three lies above it.",
+      "quantifiers": "The target universally quantifies both real parameters. Gaunt uses the parameter range from the opening of Conjecture Two dot Four.",
+      "scope_and_credit": "Conjecture Two dot Four supplies this range to the derivative question as stated in Gaunt’s Remark Two dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the allowed threshold the discriminant vanishes, so the shift equals the original order and the order inside the derivative is zero.",
+      "clause": "specified-shift",
+      "conclusion": "Subtracting the shift from the original order gives the nonnegative square root of the discriminant, which is the order inside the differentiated function.",
+      "definitions": "The shift is the sum of the two parameters minus the square root of their squared sum less twice the order parameter and one.",
+      "dependencies": "Lean uses the same real square root and arithmetic as the manuscript. The shift is a fixed value when differentiating in the argument.",
+      "hypotheses": "The parameter threshold makes the discriminant nonnegative. In completed-square form it is the square of the sum less one, reduced by twice one minus the first parameter.",
+      "nonvacuity": "The parameter choice with first parameter zero and second parameter three gives a positive discriminant and a well-defined shift.",
+      "quantifiers": "The same shift is used at every positive argument for a fixed pair of admissible real parameters.",
+      "scope_and_credit": "Gaunt specifies this subtractive shift in Conjecture Two dot Four and substitutes it for the shift parameter in Remark Two dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ordinary derivative formulation includes the stated threshold with order zero. At positive arguments the derivative is local to the intended domain.",
+      "clause": "strict-derivative-bound",
+      "conclusion": "The negative weighted unshifted Bessel value is strictly smaller than the derivative of the shifted weighted function. This reverses the order of the two written sides while preserving the original strict comparison.",
+      "definitions": "The derivative applies to the product of the reciprocal real power and the shifted Bessel function, with respect to its argument.",
+      "dependencies": "The positive argument identifies division by the real power with multiplication by the negative real power. Lean’s ordinary derivative acts on the resulting weighted function.",
+      "hypotheses": "The only restrictions are the two inherited parameter conditions and positivity of the evaluation point. The real parameters and shift stay fixed in the derivative.",
+      "nonvacuity": "The first parameter zero, second parameter three and evaluation point one instantiate the full quantified comparison.",
+      "quantifiers": "After choosing the admissible parameters, the proposition requires the strict comparison at every positive real evaluation point.",
+      "scope_and_credit": "The comparison with the question mark in Gaunt’s Equation Two dot Eighteen is the source. The derivative of the tail there equals the same negative weighted value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacent-order quotient printed in the calculation has a vanishing order denominator here. The direct derivative in the target specifies the value through the weighted function itself.",
+      "clause": "zero-order-endpoint",
+      "conclusion": "Gaunt’s questioned strict comparison remains the comparison at order zero when expressed directly as a derivative.",
+      "definitions": "At threshold the square root in the shift is zero. The differentiated function uses the order zero Bessel function with the same reciprocal power weight.",
+      "dependencies": "The Appendix B integral is defined at order zero, and the fixed derivative calculation handles that case with the zero-order branch of the kernel.",
+      "hypotheses": "The weak lower inequality permits equality and the positive evaluation point permits an ordinary derivative on an open neighborhood.",
+      "nonvacuity": "Taking the first parameter to be zero and the second to be one plus the square root of two realizes this endpoint at argument one.",
+      "quantifiers": "For each first parameter below one, the second can equal the lower threshold, with the result still quantified over every positive evaluation point.",
+      "scope_and_credit": "The endpoint follows from Gaunt’s stated parameter range and shift. The frozen prose spells out this consequence of Remark Two dot Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5866ee2a7ab4db3d00be190c0bd0b50435fd09e606bf09c7536169e29e113d4",
+  "repository": "lean4human/L4H-20261211-200304-0B78-GauntWeightedModifiedBesselDerivativeBound",
+  "reviewer_operation": "site-review-BE802SRTLE7UV0qGVjUrc_UPlf4byB4W-Ie6mbza-qg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Gaunt identifies exactly the strict middle comparison of Equation Two dot Eighteen as the numerically supported claim at the specified shift. The frozen statement includes the entire universal positive-argument range, both parameter conditions, the shift and the integral definition from Appendix B. It preserves the threshold at which the shifted order vanishes. The adjacent-order calculation and tail derivative on the same display express the comparison, while Conjecture Two dot Four separately asks for the tail bound and optimality and records the equality at the first parameter equal to one.",
+  "source_digest": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645",
+  "target_id": "proposition"
+}
