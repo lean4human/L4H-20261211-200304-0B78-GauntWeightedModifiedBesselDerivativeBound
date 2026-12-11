@@ -24,6 +24,30 @@
           "value": "该严格不等式比较第二类修正贝塞尔函数加权值的导数与加权尾积分的导数。冈特将这一比较用作严格尾积分下界的充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "At equality in the lower threshold the discriminant and shifted order are zero. The displayed weighted derivative is defined there. The adjacent-order quotient shown during Gaunt’s calculation requires a nonzero order. The hypothesis excludes the first parameter equal to one and the derivative at zero.",
+        "correspondence": {
+          "conclusion": "The ordinary derivative of the shifted weighted function strictly exceeds the negative of the unshifted weighted function at the same argument. The comparison is written with the smaller term first in Lean.",
+          "correspondence": "The local integral uses Lebesgue measure on the open positive half-line. A negative real power gives the reciprocal weight at positive arguments, and the order is fixed while the argument varies in the derivative.",
+          "definitions": "Appendix B gives the hyperbolic integral for the modified Bessel function of the second kind. Conjecture Two dot Four defines the shift by subtracting the square root of the discriminant from the unshifted order.",
+          "hypotheses": "The two parameters are real. The first is strictly below one, the second is at or above Gaunt’s threshold, and the derivative is evaluated at every positive real argument.",
+          "reviewer": "site-review-BE802SRTLE7UV0qGVjUrc_UPlf4byB4W-Ie6mbza-qg",
+          "scope": "This target covers the questioned strict comparison in Remark Two dot Five at the specified shift. The tail bound, optimality assertion and equality for the first parameter equal to one belong to Conjecture Two dot Four.",
+          "source_statement": "Gaunt marks the strict comparison in Equation Two dot Eighteen with a question mark and asks for a rigorous proof at the shift from Conjecture Two dot Four."
+        },
+        "dependencies": "The target uses the Appendix B integral, real square root and powers, and the ordinary real derivative from Mathlib. Trureturing supplies separate proof evidence for differentiability and strict positivity in both shifted-order cases.",
+        "domains": "The order and both parameters range over the reals. Integration is over the positive half-line and the evaluation point is strictly positive, so the derivative can be taken on a neighborhood of positive arguments.",
+        "evidence": {
+          "audit_sha256": "fd2e717d2239e86bd9c0840a3875576d8fbd80845b8947f9bf0a59138c357386",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5866ee2a7ab4db3d00be190c0bd0b50435fd09e606bf09c7536169e29e113d4"
+        },
+        "nonvacuity": "Taking the first parameter to be zero and the second to be one plus the square root of two attains the threshold. Taking the second parameter to be three gives a positive shifted order. Both permit the evaluation point one.",
+        "preparer": "site-publication-13ab71e135889e27511765c0948b3cd8dad9a896",
+        "reviewer": "site-review-BE802SRTLE7UV0qGVjUrc_UPlf4byB4W-Ie6mbza-qg",
+        "source_sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645",
+        "target_digest": "771b712cecd68258ac2c8407b7bfcbcb649754675941cce55b4b551e1a48afbf"
+      },
       "source": {
         "authors": [
           "Robert E. Gaunt"
@@ -34,7 +58,7 @@
         "revision": "13ab71e135889e27511765c0948b3cd8dad9a896",
         "sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "771b712cecd68258ac2c8407b7bfcbcb649754675941cce55b4b551e1a48afbf"
     }
   }
