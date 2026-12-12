@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint of integration at zero has Lebesgue measure zero. When the shifted order is zero the second hyperbolic cosine is one, which gives the ordinary zero-order integrand.",
+      "clause": "bessel-integral",
+      "conclusion": "Both Bessel occurrences use the same second-kind integral, with the shifted order in the differentiated function and the unshifted order in the lower bound.",
+      "definitions": "The integrand multiplies the exponential of minus the argument times the hyperbolic cosine of the integration variable by the hyperbolic cosine of order times that variable.",
+      "dependencies": "For a fixed real order and positive argument, the rapid decay of the exponential of minus the argument times hyperbolic cosine dominates the growth of the remaining factor.",
+      "hypotheses": "Appendix B permits all real orders and a strictly positive argument. The outer hypotheses ensure positivity of the argument at which the Bessel values and derivative are evaluated.",
+      "nonvacuity": "Positive arguments and real orders form a nonempty domain. For instance, at argument one and order zero the integrand is positive and integrable on the positive half-line.",
+      "quantifiers": "The local function takes a real order and a real argument. The proposition uses these values at every positive argument, and the derivative only depends on values in its positive neighborhood.",
+      "scope_and_credit": "The defining integral is the representation printed by Gaunt in Appendix B after Equation B dot Forty-Six. Its use here identifies the special function in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold equality is included for every n below one. The n equal to one identity is a separate statement in the tail conjecture, and zero is outside the positive argument domain.",
+      "clause": "real-parameter-range",
+      "conclusion": "For each admissible pair the same strict derivative comparison is required at every positive argument. The parameter hypotheses constrain the universal assertion exactly as in the paper.",
+      "definitions": "The threshold uses the principal square root of twice one minus n. Lean places the threshold on the left of the non-strict comparison with nu, which expresses the same lower bound.",
+      "dependencies": "The real range is taken from the opening of Conjecture Two dot Four and is incorporated by reference in Remark Two dot Five immediately before the questioned inequality.",
+      "hypotheses": "The bound on n is strict, while the lower bound on nu includes equality. The positive argument hypothesis is applied pointwise after both real parameter hypotheses.",
+      "nonvacuity": "For n equal to zero the threshold is one plus the square root of two. Its equality point and the value nu equal to three both satisfy the hypotheses.",
+      "quantifiers": "Lean universally quantifies n and nu over the reals before universally quantifying the positive real argument, matching the range Gaunt imports from Conjecture Two dot Four.",
+      "scope_and_credit": "Gaunt specifies these hypotheses in his tail conjecture and explicitly reuses them for his derivative question. This clause checks their use in that derivative comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the parameter threshold the discriminant is zero and the shift equals the unshifted order. Above that threshold the discriminant and the shifted order are strictly positive.",
+      "clause": "gaunt-order-shift",
+      "conclusion": "The local shift is used in the order of the differentiated Bessel factor. The comparison term still uses the unshifted sum of nu and n, as displayed in the source.",
+      "definitions": "The shift is the unshifted order minus the principal square root of its square less twice nu and one. The shifted Bessel order subtracts this shift from the unshifted order.",
+      "dependencies": "The definition uses real addition, multiplication, and square root. The clause following the definition uses the shift as a local constant of differentiation.",
+      "hypotheses": "The discriminant equals the square of nu plus n minus one, less twice one minus n. The lower bound on nu makes the discriminant nonnegative under the strict upper bound on n.",
+      "nonvacuity": "At n equal to zero and nu equal to three the discriminant is two. At the threshold for that n it is zero. Both are admissible inputs to the principal square root.",
+      "quantifiers": "A single shift is determined by each admissible real pair. It is independent of the positive argument and is fixed inside the function passed to the derivative.",
+      "scope_and_credit": "Remark Two dot Five specifies Gaunt’s minus-square-root shift from Conjecture Two dot Four. The plus-square-root shift appears in the separate order optimality discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The direct derivative in the leftmost expression of Gaunt’s equation also applies at shifted order zero. The intermediate adjacent-order expression divides by the shifted order.",
+      "clause": "strict-derivative-comparison",
+      "conclusion": "Lean writes the negative weighted unshifted Bessel value as strictly less than the derivative of the weighted shifted Bessel value. This is exactly the questioned strict greater-than comparison with the sides exchanged.",
+      "definitions": "At positive arguments the reciprocal of the argument to the power nu is its power with exponent minus nu. The derivative acts on the product of this weight and the shifted Bessel function.",
+      "dependencies": "At any positive point the weighted function is differentiable. A domination for the differentiated integrand on a neighborhood follows from keeping the argument above half its value at that point.",
+      "hypotheses": "The real parameters satisfy Gaunt’s threshold and strict condition on n. The evaluation point is positive so the weight and the integral can be differentiated on a positive neighborhood.",
+      "nonvacuity": "Taking n equal to zero, nu equal to three, and the argument equal to one gives a point in the interior of the parameter and argument domains at which the strict bound is asserted.",
+      "quantifiers": "The comparison is asserted for each positive real evaluation point under each admissible real parameter pair. The universal assertion keeps the strict inequality at every point in that domain.",
+      "scope_and_credit": "Gaunt places the question mark on the strict sign in Equation Two dot Eighteen and discusses what a rigorous proof would imply. Trureturing establishes the needed derivative and sign within its tail proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shifted order the displayed recurrence quotient is singular. The integral for the zero-order function and its derivative on positive arguments are well-defined and supply the comparison at this endpoint.",
+      "clause": "included-zero-order-endpoint",
+      "conclusion": "The derivative of the weighted zero-order Bessel function still strictly exceeds the negative weighted Bessel value of the unshifted order. The target uses the derivative directly.",
+      "definitions": "At the threshold the discriminant vanishes, so the shifted order is zero. The Bessel function in the derivative then uses the zero-order instance of the same integral.",
+      "dependencies": "The endpoint calculation uses that the square of the positive threshold offset is twice one minus n. Evaluation of the direct derivative requires no division by the shifted order.",
+      "hypotheses": "The lower bound on nu is non-strict and keeps equality. The hypotheses at this endpoint still require n below one and a strictly positive evaluation point.",
+      "nonvacuity": "The choices n equal to zero, nu equal to one plus the square root of two, and argument one realize the endpoint while satisfying both strict hypotheses.",
+      "quantifiers": "For every real n below one, setting nu equal to its threshold is an allowed substitution. The resulting assertion still ranges over every positive real argument.",
+      "scope_and_credit": "The endpoint comes from Gaunt’s inclusive parameter hypothesis. The fixed Trureturing argument splits zero and positive shifted order and establishes strict kernel positivity in each case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9b0b6bbcb73b15c59a07e5bce5bf96245e4f97d1cc05c49d122e58c31c01409",
+  "repository": "lean4human/L4H-20261211-200304-0B78-GauntWeightedModifiedBesselDerivativeBound",
+  "reviewer_operation": "site-review-Siak4pX116mQct2Q5Ij9hb60tui6GhEU_JKzBJNgsII",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the Appendix B definition, every parameter restriction from Conjecture Two dot Four used in Remark Two dot Five, the prescribed shift, the comparison at all positive points, and the included zero-order endpoint. Gaunt explicitly asks for the strict sign in Equation Two dot Eighteen. The adjacent-order identity is a calculation and the tail bound it would imply is tracked as the separate conjecture. The revised Lean expresses the same shift and comparison with an explicit delimiter for its local definition.",
+  "source_digest": "b28c27de9129f6f2aac7f0551b2dce1e9ab512e822d0520c7dbd45816be823bb",
+  "target_id": "proposition"
+}
