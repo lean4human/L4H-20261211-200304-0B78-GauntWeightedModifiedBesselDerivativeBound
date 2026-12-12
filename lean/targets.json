@@ -31,11 +31,11 @@
         "locator": "Section Two, manuscript page Seven, Remark Two dot Five, the strict inequality in Equation Two dot Eighteen.",
         "path": "README.md",
         "prior_credit": "Robert E. Gaunt posed the derivative question. The Trureturing team established the derivative formula and the strict sign of its difference from the stated bound within the proof of Gaunt’s tail conjecture.",
-        "revision": "13ab71e135889e27511765c0948b3cd8dad9a896",
-        "sha256": "370f3e4a0c8a2cf374784c87d59dbf11fa1c740771f668aaf7d3b14512b62645"
+        "revision": "a3aee8d66d5a03e4e033db62e6b646cd186887d7",
+        "sha256": "b28c27de9129f6f2aac7f0551b2dce1e9ab512e822d0520c7dbd45816be823bb"
       },
       "state": "preparing",
-      "target_digest": "771b712cecd68258ac2c8407b7bfcbcb649754675941cce55b4b551e1a48afbf"
+      "target_digest": "9619f83ca16ffc43826f24f4071f73cfee3401f49fe57d9cfafb77fcfa3bf32e"
     }
   }
 }
