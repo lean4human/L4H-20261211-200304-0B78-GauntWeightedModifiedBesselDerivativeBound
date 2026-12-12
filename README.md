@@ -34,6 +34,26 @@ $$
 K_r(x)=\int_0^\infty \exp\!\bigl(-x\cosh t\bigr)\cosh(rt)\,dt,\qquad r\in\mathbb R,\ x>0.
 $$
 
+## Source attribution
+
+Authors: Robert E. Gaunt
+
+Location: Section Two, manuscript page Seven, Remark Two dot Five, the strict inequality in Equation Two dot Eighteen.
+
+Robert E. Gaunt posed the derivative question. The Trureturing team established the derivative formula and the strict sign of its difference from the stated bound within the proof of Gaunt’s tail conjecture.
+
+Previous manuscript commit: `13ab71e135889e27511765c0948b3cd8dad9a896`
+
+## 中文题面
+
+冈特问，在上述移量下，对每个 $x>0$ 是否都有严格不等式
+
+$$
+\frac{d}{dx}\left[x^{-\nu}K_{\nu+n-\alpha_{\nu,n}}(x)\right]>-x^{-\nu}K_{\nu+n}(x).
+$$
+
+题目包含端点 $\nu=1-n+\sqrt{2(1-n)}$。此时左侧的贝塞尔函数阶数为零，按上式直接取导数。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
