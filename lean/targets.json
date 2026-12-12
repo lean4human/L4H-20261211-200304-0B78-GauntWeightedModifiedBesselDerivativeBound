@@ -24,6 +24,30 @@
           "value": "该严格不等式比较第二类修正贝塞尔函数加权值的导数与加权尾积分的导数。冈特将这一比较用作严格尾积分下界的充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "At equality in the threshold the discriminant vanishes and the shifted order is zero. The weighted function has an ordinary derivative there. The adjacent-order expression in the paper has a denominator involving the shifted order and is used only where that order is nonzero.",
+        "correspondence": {
+          "conclusion": "The derivative of the product of the shifted Bessel function and the reciprocal power weight strictly exceeds the negative of the unshifted Bessel function times the same weight. The Lean comparison places the smaller term first.",
+          "correspondence": "The open positive half-line gives the same integral since the singleton at zero has Lebesgue measure zero. The negative real power gives the reciprocal for a positive argument. The shift and order are fixed while the function is differentiated in its argument.",
+          "definitions": "Appendix B represents the second-kind Bessel function as a hyperbolic integral for all real orders and positive arguments. Conjecture Two dot Four defines the shift by subtracting the square root of the discriminant from the unshifted order.",
+          "hypotheses": "Both order parameters are real. The parameter denoted by n is strictly below one, and the parameter denoted by nu is at least one minus n plus the square root of twice one minus n. The derivative is evaluated at every strictly positive real argument.",
+          "reviewer": "site-review-Siak4pX116mQct2Q5Ij9hb60tui6GhEU_JKzBJNgsII",
+          "scope": "The target is the strict comparison at the shift specified by Gaunt in Remark Two dot Five. Conjecture Two dot Four separately asks for a tail bound, its sharpness, and the equality at the first parameter equal to one.",
+          "source_statement": "In the 2018 revised manuscript Gaunt marks the strict comparison in Equation Two dot Eighteen with a question mark, fixes the shift from Conjecture Two dot Four, and asks for a rigorous proof under its parameter hypotheses."
+        },
+        "dependencies": "The target uses Mathlib real powers, the real square root, the Lebesgue integral, and the ordinary real derivative. The fixed Trureturing proof supplies the differentiability and both strict positivity cases used in the separate solution.",
+        "domains": "The parameters, order, integration variable, and differentiation variable are real. The integral restricts Lebesgue measure to the open positive half-line. Every positive evaluation point has a neighborhood of positive arguments.",
+        "evidence": {
+          "audit_sha256": "eef5dd3b1cb2b88335c8634bde6e1f63bd894f9e6bd01efd367d4b0be514690e",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a9b0b6bbcb73b15c59a07e5bce5bf96245e4f97d1cc05c49d122e58c31c01409"
+        },
+        "nonvacuity": "Taking n equal to zero and nu equal to one plus the square root of two attains the threshold. Taking n equal to zero and nu equal to three gives a positive shifted order. The argument one belongs to both instances.",
+        "preparer": "site-publication-a3aee8d66d5a03e4e033db62e6b646cd186887d7",
+        "reviewer": "site-review-Siak4pX116mQct2Q5Ij9hb60tui6GhEU_JKzBJNgsII",
+        "source_sha256": "b28c27de9129f6f2aac7f0551b2dce1e9ab512e822d0520c7dbd45816be823bb",
+        "target_digest": "9619f83ca16ffc43826f24f4071f73cfee3401f49fe57d9cfafb77fcfa3bf32e"
+      },
       "source": {
         "authors": [
           "Robert E. Gaunt"
@@ -34,7 +58,7 @@
         "revision": "a3aee8d66d5a03e4e033db62e6b646cd186887d7",
         "sha256": "b28c27de9129f6f2aac7f0551b2dce1e9ab512e822d0520c7dbd45816be823bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9619f83ca16ffc43826f24f4071f73cfee3401f49fe57d9cfafb77fcfa3bf32e"
     }
   }
